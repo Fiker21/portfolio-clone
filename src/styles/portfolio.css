@@ -1,0 +1,43 @@
+.wscene{
+    height:100vh;
+    overflow:hidden;
+    position:relative;
+    z-index:5
+}
+.wscene h2{
+    position:absolute;
+    left:5vw;
+    top:42vh;
+    font-size:clamp(40px,6.6vw,140px)
+}
+.track{
+    position:absolute;
+    left:5vw;
+    bottom:-6vh;
+    display:flex;
+    gap:2.2vw;
+    perspective:1400px;
+    height:44vh
+}
+.wc{
+    flex:none;
+    width:22vw;
+    min-width:200px;
+    height:100%;
+    padding:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    color:#111;
+    will-change:transform
+}
+.wc em{
+    font-style:normal;
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase
+}
+.wc strong{
+    font:400 3vw/.9 var(--d);
+    text-transform:uppercase
+}

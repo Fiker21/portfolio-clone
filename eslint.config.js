@@ -1,0 +1,1 @@
+export default [{files:['src/**/*.js'],languageOptions:{ecmaVersion:2024,sourceType:'module',globals:Object.fromEntries('window document innerWidth innerHeight scrollY performance addEventListener matchMedia scrollTo setInterval getComputedStyle'.split(' ').map(k=>[k,'readonly']))},rules:{'no-undef':'error'}}];

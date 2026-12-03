@@ -1,0 +1,8 @@
+@media (max-width:900px){
+    .side,.hud,.vtag,.rl{display:none}
+    .scene.pad{padding-right:5vw}
+    .hname{font-size:24vw}
+    .hname .scr{display:none}
+    .tn a:not(.on){display:none}
+    .stats{flex-wrap:wrap}
+    .srow{margin-left:0}}

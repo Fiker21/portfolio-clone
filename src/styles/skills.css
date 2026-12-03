@@ -1,0 +1,26 @@
+.rows{
+    padding-top:4vh
+}
+.srow{
+    display:flex;
+    gap:1.2vw;
+    align-items:flex-end;
+    margin:0 0 15vh calc(var(--x) );
+    opacity:.35;
+    transition:opacity .5s
+}
+.srow.on{
+    opacity:1
+}
+.srow .n{
+    font:400 2.2vw var(--d);color:var(--r);
+    margin-bottom:.9vw
+}
+.srow h3{
+    font-size:clamp(36px,6.9vw,150px);
+    margin-bottom:1.2vw
+}
+.srow .scr{
+    margin-right:2vw;
+    align-self:center
+}

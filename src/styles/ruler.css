@@ -1,0 +1,126 @@
+
+.halftone{
+    position:fixed;
+    inset:0;
+    z-index:1;
+    pointer-events:none;
+    opacity:.55;
+    background:radial-gradient(circle,#ff8a3d 0 1.3px,transparent 1.8px) 0 0/7px 7px;
+    -webkit-mask:radial-gradient(circle 190px at var(--bx,50%) var(--by,40%),#000,transparent 70%);
+    mask:radial-gradient(circle 190px at var(--bx,50%) var(--by,40%),#000,transparent 70%)
+}
+#grain{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:70;
+    pointer-events:none;
+    opacity:.09;
+    mix-blend-mode:overlay;
+    image-rendering:pixelated
+}
+.frame{
+    position:fixed;
+    inset:6px;
+    border:1px solid var(--ln);
+    z-index:40;
+    pointer-events:none
+}
+.rt,.rl{
+    position:fixed;
+    z-index:41;
+    pointer-events:none;
+    font-size:10px;
+    color:var(--mut)
+}
+.rt{
+    top:8px;
+    left:0;
+    right:0
+}
+.rt span{
+    position:absolute
+}
+.rl{
+    left:10px;
+    top:0;
+    bottom:0
+}
+.rl span{
+    position:absolute;
+    transform:rotate(-90deg);
+    transform-origin:left top
+}
+.tri{
+    position:fixed;
+    z-index:42;
+    width:0;
+    height:0;
+    pointer-events:none;
+    border:5px solid transparent
+}
+.tri.t{
+    top:20px;
+    left:0;
+    border-bottom:8px solid var(--r);
+    border-top:0
+}
+.tri.l{
+    left:6px;
+    top:0;
+    border-left:8px solid var(--r);
+    border-right:0
+}
+.hud{
+    position:fixed;
+    right:10px;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 70px);
+    z-index:45;
+    writing-mode:vertical-rl;
+    font-size:11px;
+    letter-spacing:.12em;
+    white-space:nowrap
+}
+.vtag{
+    position:fixed;
+    right:30px;
+    bottom:calc(env(safe-area-inset-bottom,0px) + 70px);
+    z-index:45;
+    writing-mode:vertical-rl;
+    font:400 15px var(--d);
+    letter-spacing:.06em;
+    text-transform:uppercase
+}
+.vtag b{
+    color:var(--r);
+    font-weight:400
+}
+#cityv{
+    object-fit:cover;
+    filter:brightness(.8) contrast(1.15)
+}
+body.full #city,body.full #cityv,body.full .halftone{
+    opacity:0
+}
+body.full #grain,body.full .vtag{
+    opacity:0
+}
+#city,#cityv,.halftone{
+    transition:opacity .6s
+}
+#city,#cityv{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    z-index:2;
+    pointer-events:none;
+    -webkit-mask:radial-gradient(circle 300px at var(--bx,50%) var(--by,40%),#000 0,rgba(0,0,0,.85) 45%,transparent 100%);
+    mask:radial-gradient(circle 300px at var(--bx,50%) var(--by,40%),#000 0,rgba(0,0,0,.85) 45%,transparent 100%)
+}
+body.city-full #city,body.city-full #cityv{
+    -webkit-mask:none;
+    mask:none;
+    opacity:.45
+}
