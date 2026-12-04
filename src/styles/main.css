@@ -102,3 +102,20 @@ a:focus-visible,button:focus-visible{
     opacity:1;
     color:#fff
 }
+.has-img,.has-vid{
+    position:relative
+}
+.has-vid{
+    overflow:hidden
+}
+.slot-video{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    pointer-events:none
+}
+.has-img>video.slot-video{
+    opacity:1
+}
