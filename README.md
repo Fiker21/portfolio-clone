@@ -1,11 +1,11 @@
-
+<div align="center">
 
 # Portfolio Clone
 
 **A scroll-driven portfolio, built scene by scene.**
 Vite · GSAP · Lenis · plain JavaScript, no framework.
 
-`5 scenes` · `10-card award wheel` · `night-street background` · `one config file`
+
 
 </div>
 
@@ -15,7 +15,7 @@ Vite · GSAP · Lenis · plain JavaScript, no framework.
 
 1. [What's inside](#whats-inside)
 2. [Quick start](#quick-start)
-3. [Make it yours](#make-it-yours)
+3. [Project structure](#project-structure)
 4. [A note on content](#a-note-on-content)
 
 
@@ -33,6 +33,8 @@ The page is one long scroll made of five scenes. Each scene has its own module a
 | 05 | **Contact** | Full-screen wall of 15 tiles with the headline and email in front. Drag the wall, it springs back. |
 
 
+
+
 ## Quick start
 
 You need **Node 20.19+** (or 22.12+). Check with `node -v`.
@@ -40,7 +42,6 @@ You need **Node 20.19+** (or 22.12+). Check with `node -v`.
 bash
 npm install
 npm run dev
-
 
 Open the address Vite prints, usually <http://localhost:5173>.
 
@@ -53,34 +54,18 @@ Open the address Vite prints, usually <http://localhost:5173>.
 
 ## Project structure
 
-
-index.html              markup for every scene
-vite.config.js          build settings
-src/
-  main.js               starts everything, in scroll order
-  config.js             ★ the one file you edit
-  sections/
-    hero.js             opening, statement, animated stats
-    skills.js           skill rows
-    portfolio.js        pinned works strip
-    wpkoi.js            experience scene + pinned slider
-    awards.js           recognitions + 10-card wheel
-    contact.js          tile wall, drag, scroll to top
-  ui/
-    content.js          applies config.js (text, links, pictures, videos)
-    smoothScroll.js     Lenis smooth scrolling
-    ruler.js            rulers, HUD, cursor spotlight
-    sidebarNav.js       sidebar states, section tracking
-    grain.js            film-grain layer
-  canvas/
-    cityScene.js        drawn night street (replaced by cityVideo if set)
-  utils/
-    dom.js              $ / $$ helpers and fill() for pictures and videos
-    state.js            shared runtime state
-  styles/               one stylesheet per area (main, hero, sidebar, ruler,
-                        skills, portfolio, wpkoi, awards, contact, responsive)
-public/
-  img/  media/  font/   your files go here
+| Path | What it does |
+|------|--------------|
+| `index.html` | Markup for every scene |
+| `vite.config.js` | Build settings |
+| `src/main.js` | Starts everything, in scroll order |
+| `src/config.js` | ★ The one file you edit |
+| `src/sections/` | One module per scene: `hero.js`, `skills.js`, `portfolio.js` (works strip), `wpkoi.js` (experience and slider), `awards.js` (10-card wheel), `contact.js` (tile wall) |
+| `src/ui/` | `content.js` (applies the config), `smoothScroll.js`, `ruler.js` (rulers, HUD, spotlight), `sidebarNav.js`, `grain.js` |
+| `src/canvas/` | `cityScene.js`: the drawn night street, replaced by `cityVideo` if you set one |
+| `src/utils/` | `dom.js` (helpers and picture/video filling), `state.js` (shared state) |
+| `src/styles/` | One stylesheet per area |
+| `public/img/` `public/media/` `public/font/` | Your pictures, videos and fonts |
 
 
 ## A note on content
