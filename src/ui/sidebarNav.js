@@ -12,7 +12,7 @@ $$('section').forEach(s=>ScrollTrigger.create({trigger:s,start:'top 50%',end:'bo
     return;
     state.sec=s.id.toUpperCase();
     setTag(s.dataset.tag);
-    $$('.sn a,.tn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id))
+    $$('.sn a,.tn a,.mn a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+s.id))
   }}));
 ScrollTrigger.create({
   trigger:'#hero',start:'top 50%',end:'bottom 50%',onToggle:t=>{document.body.classList.toggle('hero',t.isActive);if(t.isActive)setTag('')

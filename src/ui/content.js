@@ -37,5 +37,5 @@ export default function init(){
     $('#city').style.display='none'}
   if(ASSETS.noiseVideo)
     video(ASSETS.noiseVideo,'noisev','position:fixed;inset:0;width:100%;height:100%;object-fit:cover;opacity:.12;mix-blend-mode:screen;pointer-events:none;z-index:69');
-  document.body.classList.toggle('city-full',!!ASSETS.cityFull);
+  document.body.classList.toggle('city-full',!!ASSETS.cityFull||matchMedia('(hover:none)').matches);
 }

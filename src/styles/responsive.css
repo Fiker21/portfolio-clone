@@ -1,8 +1,274 @@
+
+@supports (height:100svh){
+  .wscene,.cwrap,.fan{
+    height:100svh
+}
+.scene{
+    min-height:100svh
+}
+}
+
+
+.mn{display:none}
+
+
 @media (max-width:900px){
-    .side,.hud,.vtag,.rl{display:none}
-    .scene.pad{padding-right:5vw}
-    .hname{font-size:24vw}
-    .hname .scr{display:none}
-    .tn a:not(.on){display:none}
-    .stats{flex-wrap:wrap}
-    .srow{margin-left:0}}
+  body{font-size:12px}
+  .side,.hud,.vtag,.rl,.rt,.tri,.halftone,.tn{
+    display:none
+}
+
+  .mn{
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    z-index:50;
+    display:flex;
+    justify-content:space-around;
+    padding:10px 4vw calc(env(safe-area-inset-bottom,0px) + 10px);
+    background:rgba(10,10,10,.85);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+    border-top:1px solid var(--ln);
+    font:400 15px var(--d);
+    text-transform:uppercase;
+    transition:opacity .4s
+}
+  .mn a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:2px;
+    color:var(--mut)
+  }
+  .mn a small{
+    font-size:10px
+}
+.mn a.on{
+    color:var(--r)
+}
+  body.full .mn{
+    opacity:0;
+    pointer-events:none
+}
+
+  .topbar{
+    padding:calc(env(safe-area-inset-top,0px) + 18px) 6vw 0
+}
+  .topbar b{
+    font-size:20px
+}
+.topbar small{
+    font-size:10px
+}
+
+  .scene{
+    padding:12vh 6vw 12vh
+}
+.scene.pad{
+    padding-right:6vw
+}
+  .hero{
+    gap:3vh
+}
+  .hname{
+    flex-wrap:wrap;
+    gap:0 3vw;
+    font-size:27vw
+}
+.hname .scr{
+    display:none
+}
+  .pimg{
+    width:30vw;
+    height:36vw
+}
+  .hbot{
+    flex-wrap:wrap;
+    gap:2vh 5vw
+}
+.hbot .ul{
+    flex-basis:100%;
+    order:3
+}
+  .hl{
+    gap:4vw;
+    font-size:15px
+}
+
+  .stm h2{
+    font-size:13vw
+}
+.stm .ul{
+    width:70vw
+}
+  .stats{
+    flex-wrap:wrap;
+    gap:4vh 6vw
+}
+.stat b{
+    font-size:16vw
+}
+.stat span{
+    font-size:10px
+}
+
+  .srow{
+    margin:0 0 9vh 0;
+    flex-wrap:wrap
+}
+.srow .n{
+    font-size:20px;
+    margin-bottom:6px
+}
+  .srow h3{
+    font-size:13vw
+}
+.srow .scr{
+    display:block;
+    width:100%;
+    margin-bottom:1vh
+}
+
+  .wscene h2{
+    top:16vh;
+    left:6vw;
+    right:6vw;
+    font-size:14vw
+}
+  .track{
+    left:6vw;
+    bottom:2vh;
+    height:46vh;
+    gap:4vw
+}
+  .wc{
+    width:62vw;
+    min-width:0
+}
+.wc strong{
+    font-size:8vw
+}
+
+  .exp h2{
+    font-size:30vw
+}
+.exp h3{
+    font-size:11vw
+}
+  .meta{
+    flex-wrap:wrap;
+    gap:3vh 8vw;
+    margin-top:6vh
+}
+.meta .scr{
+    margin-left:0!important;
+    width:100%
+}
+
+  .hist h2{
+    font-size:13vw
+}
+.ttl{
+    flex-direction:column;
+    gap:2vh
+}
+  .hist>div:nth-child(2){
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    gap:2vh!important
+}
+  .hist>div:nth-child(2) b{
+    font-size:12vw!important
+}
+  .slider{
+    width:100%
+}
+.sl2{
+    width:78vw;
+    font-size:6vw
+}
+  .hist>div:nth-child(3){
+    flex-wrap:wrap!important;
+    gap:3vh 4vw!important
+}
+  .jobs{
+    grid-template-columns:repeat(2,1fr);
+    gap:3vh 0
+}
+.jobs div:nth-child(odd){
+    border-left:0;
+    padding-left:0
+}
+  .pill{
+    font-size:18px
+}
+
+  .aw h2{
+    font-size:13vw
+}
+.cols{
+    grid-template-columns:1fr;
+    margin-top:5vh
+}
+
+  .big2{
+    font-size:12vw
+}
+.mid .mb{
+    width:min(80vw,400px)
+}
+  .drag,.up{
+    font-size:5vw
+}
+}
+
+
+@media (min-width:701px) and (max-width:900px){
+  .fan{
+    --R:min(40vh,29vw)
+}
+.wheel,.fan-label{
+    left:50vw
+}
+}
+
+@media (max-width:700px){
+  #grain{
+    display:none
+}
+  .fan{
+    height:auto;
+    overflow-x:auto;
+    overflow-y:hidden;
+    scroll-snap-type:x mandatory;
+    padding:4vh 6vw 14vh;
+    -webkit-overflow-scrolling:touch
+}
+  .wheel{
+    position:static;
+    display:flex;
+    gap:5vw;
+    width:max-content;
+    height:auto
+}
+  .fan i{
+    position:relative;
+    left:auto;
+    top:auto;
+    flex:none;
+    width:64vw;
+    height:92vw;
+    transform:none;
+    scroll-snap-align:center;
+    font-size:7vw
+}
+  .fan-label{
+    position:static;
+    translate:none;
+    display:block;
+    margin:3vh 0 0;
+    font-size:9vw
+}
+}

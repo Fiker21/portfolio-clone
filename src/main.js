@@ -25,6 +25,8 @@ import contact from './sections/contact.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
+ScrollTrigger.config({ignoreMobileResize:true});
+
  content();
  smoothScroll(); 
  ruler(); 
